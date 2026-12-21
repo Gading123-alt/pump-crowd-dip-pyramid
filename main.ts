@@ -22,6 +22,8 @@
 // Exits bank half of a strong move, trail the runner, and cut when flow
 // flips to sellers, the coin stalls, or the hold ages out. Deterministic:
 // only hello/batch data, no clock, no randomness, no environment.
+// Revision pass: sizing comments now match the shipped constants exactly,
+// so the risk limits read the same in prose as they run in code.
 
 import { runBot } from './vendor/makefun-bot.ts';
 import type { Batch, BotState, Curve, OrderInput } from './vendor/makefun-bot.ts';
@@ -44,8 +46,9 @@ const P = {
   // sizing
   maxOpen: 5,
   maxNewPerBatch: 2,
-  clipEquityShare: 0.02, // one clip up to 5% of equity, cap permitting
-  mintBudgetShare: 0.20, // total cost per mint up to 35% of equity
+  clipEquityShare: 0.02, // one clip up to 2% of equity, cap permitting
+  mintBudgetShare: 0.20, // total cost per mint up to 20% of equity, so no
+  // single coin can sink the book even if its crowd vanishes at once
   cashReserveShare: 0.10,
   // pyramid
   addEverySlots: 12,
